@@ -1,0 +1,14 @@
+<h2>Pencahrian (kuat)</h2>
+
+<form method="GET">
+    <input type="text" name="q" placeholder="Cari email pelanggan...">
+    <button type="submit">Cari</button>
+</form>
+<ul>
+    {% for lead in hasil %}
+        <li>{{ lead.nama }} - {{ lead.email }}</li>
+            {% empty %}
+        <li>Tidak ada data email ditemukan.</li>
+
+    {% endfor %}
+</ul>

@@ -1,0 +1,15 @@
+<h2>Pencahrian (Lemah)</h2>
+<form method="POST" action="">
+    <!-- WAJIB ADA DI SINI -->
+    {% csrf_token %} 
+    
+    <input type="text" name="q" placeholder="Cari email pelanggan...">
+    <button type="submit">Cari</button>
+</form>
+<ul>
+    {% for lead in hasil %}
+        <li>{{ lead.nama }} - {{ lead.email }}</li>
+    {% empty %}
+        <li>Tidak ada data email ditemukan.</li>
+    {% endfor %}
+</ul>
